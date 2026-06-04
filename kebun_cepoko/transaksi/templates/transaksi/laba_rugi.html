@@ -1,0 +1,355 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="row mb-3">
+
+    <div class="col-sm-6">
+
+        <h1>
+
+            <i class="fas fa-chart-line text-success"></i>
+
+            Laporan Laba Rugi
+
+        </h1>
+
+    </div>
+
+</div>
+
+<!-- SUMMARY -->
+
+<div class="row">
+
+<!-- PENDAPATAN -->
+
+<div class="col-md-4">
+
+<div class="small-box bg-success">
+
+<div class="inner">
+
+<h3>
+
+Rp {{ pendapatan }}
+
+</h3>
+
+<p>Total Pendapatan</p>
+
+</div>
+
+<div class="icon">
+
+<i class="fas fa-wallet"></i>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- BEBAN -->
+
+<div class="col-md-4">
+
+<div class="small-box bg-danger">
+
+<div class="inner">
+
+<h3>
+
+Rp {{ total_beban }}
+
+</h3>
+
+<p>Total Beban</p>
+
+</div>
+
+<div class="icon">
+
+<i class="fas fa-money-bill-wave"></i>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- LABA -->
+
+<div class="col-md-4">
+
+<div class="small-box
+
+{% if laba >= 0 %}
+bg-primary
+{% else %}
+bg-warning
+{% endif %}
+">
+
+<div class="inner">
+
+<h3>
+
+Rp {{ laba }}
+
+</h3>
+
+<p>
+
+{% if laba >= 0 %}
+Laba Bersih
+{% else %}
+Rugi Bersih
+{% endif %}
+
+</p>
+
+</div>
+
+<div class="icon">
+
+<i class="fas fa-coins"></i>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- DETAIL -->
+
+<div class="card card-outline card-success">
+
+<div class="card-header">
+
+<h3 class="card-title">
+
+<i class="fas fa-file-invoice-dollar"></i>
+
+Detail Laporan
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<!-- PENDAPATAN -->
+
+<div class="alert alert-success">
+
+<h5>
+
+<i class="fas fa-arrow-up"></i>
+
+Pendapatan
+
+</h5>
+
+<table class="table">
+
+<tr>
+
+<td>
+
+401
+
+</td>
+
+<td>
+
+Penjualan Jambu
+
+</td>
+
+<td class="text-right">
+
+Rp {{ pendapatan }}
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- BEBAN -->
+
+<div class="alert alert-danger">
+
+<h5>
+
+<i class="fas fa-arrow-down"></i>
+
+Beban Operasional
+
+</h5>
+
+</div>
+
+
+<table class="table table-bordered table-hover">
+
+<thead class="bg-primary">
+
+<tr>
+
+<th width="15%">
+
+Kode
+
+</th>
+
+<th>
+
+Nama Akun
+
+</th>
+
+<th width="25%">
+
+Nominal
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for x in detail_beban %}
+
+<tr>
+
+<td>
+
+{{ x.akun.kode }}
+
+</td>
+
+<td>
+
+{{ x.akun.nama }}
+
+</td>
+
+<td class="text-right text-danger">
+
+Rp {{ x.debit }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+<tr class="bg-light">
+
+<th colspan="2">
+
+TOTAL BEBAN
+
+</th>
+
+<th class="text-danger text-right">
+
+Rp {{ total_beban }}
+
+</th>
+
+</tr>
+
+</tbody>
+
+</table>
+
+
+<hr>
+
+
+<div class="text-center">
+
+{% if laba > 0 %}
+
+<div class="alert alert-success">
+
+<h2>
+
+<i class="fas fa-check-circle"></i>
+
+LABA BERSIH
+
+</h2>
+
+<h1>
+
+Rp {{ laba }}
+
+</h1>
+
+</div>
+
+{% elif laba == 0 %}
+
+<div class="alert alert-info">
+
+<h2>
+
+<i class="fas fa-balance-scale"></i>
+
+IMPAS
+
+</h2>
+
+<h1>
+
+Rp 0
+
+</h1>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger">
+
+<h2>
+
+<i class="fas fa-times-circle"></i>
+
+RUGI
+
+</h2>
+
+<h1>
+
+Rp {{ laba }}
+
+</h1>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

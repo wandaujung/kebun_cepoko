@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-3">
+
+<div class="col">
+
+<h1>
+
+<i class="fas fa-balance-scale"></i>
+
+Laporan Neraca
+
+</h1>
+
+</div>
+
+</div>
+
+
+<div class="row">
+
+<!-- ASET -->
+
+<div class="col-md-6">
+
+<div class="card card-success">
+
+<div class="card-header">
+
+<h3>
+
+ASET
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+{% for kode,data in aset.items %}
+
+<tr>
+
+<td>
+
+{{ kode }}
+
+</td>
+
+<td>
+
+{{ data.nama }}
+
+</td>
+
+<td class="text-right">
+
+Rp {{ data.saldo }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+<tr class="bg-light">
+
+<th colspan="2">
+
+TOTAL ASET
+
+</th>
+
+<th>
+
+Rp {{ total_aset }}
+
+</th>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="col-md-6">
+
+<div class="card card-primary">
+
+<div class="card-header">
+
+<h3>
+
+MODAL
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+{% for kode,data in modal.items %}
+
+<tr>
+
+<td>
+
+{{ kode }}
+
+</td>
+
+<td>
+
+{{ data.nama }}
+
+</td>
+
+<td class="text-right">
+
+Rp {{ data.saldo }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+<tr class="bg-light">
+
+<th colspan="2">
+
+TOTAL MODAL
+
+</th>
+
+<th>
+
+Rp {{ total_modal }}
+
+</th>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-body text-center">
+
+{% if total_aset == total_modal %}
+
+<div class="alert alert-success">
+
+<h2>
+
+NERACA SEIMBANG
+
+</h2>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger">
+
+<h2>
+
+NERACA BELUM SEIMBANG
+
+</h2>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

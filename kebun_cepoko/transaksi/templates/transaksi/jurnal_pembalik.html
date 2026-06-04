@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+            <h5 class="mb-0">Jurnal Pembalik</h5>
+            <small>Per 01 Mei 2026</small>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Ref</th>
+                        <th class="text-right">Debit</th>
+                        <th class="text-right">Kredit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for j in data %}
+                    <tr>
+                        <td>{{ j.tanggal }}</td>
+                        <td>{{ j.keterangan }}</td>
+                        <td>{{ j.ref }}</td>
+                        <td class="text-right">{{ j.debit|floatformat:2 }}</td>
+                        <td class="text-right">{{ j.kredit|floatformat:2 }}</td>
+                    </tr>
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

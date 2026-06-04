@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-3">
+
+    <div class="col-sm-6">
+
+        <h1 class="m-0">
+            Jurnal Umum
+        </h1>
+
+    </div>
+
+</div>
+
+
+<!-- SUMMARY -->
+
+<div class="row">
+
+    <div class="col-lg-4">
+
+        <div class="small-box bg-success">
+
+            <div class="inner">
+
+                <h3>
+                    Rp {{ total_debit }}
+                </h3>
+
+                <p>Total Debit</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-4">
+
+        <div class="small-box bg-danger">
+
+            <div class="inner">
+
+                <h3>
+                    Rp {{ total_kredit }}
+                </h3>
+
+                <p>Total Kredit</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-4">
+
+        {% if total_debit == total_kredit %}
+
+        <div class="small-box bg-primary">
+
+            <div class="inner">
+
+                <h3>SEIMBANG</h3>
+
+                <p>Jurnal Balance</p>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="small-box bg-warning">
+
+            <div class="inner">
+
+                <h3>TIDAK</h3>
+
+                <p>Tidak Balance</p>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="card-header">
+
+    <h3>
+        Data Jurnal Umum
+    </h3>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>No</th>
+
+<th>Tanggal</th>
+
+<th>Keterangan</th>
+
+<th>COA</th>
+
+<th>Ref</th>
+
+<th>Debit</th>
+
+<th>Kredit</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for group in group_jurnal %}
+
+    {% for x in group %}
+
+    <tr>
+
+        {% if forloop.first %}
+
+        <td rowspan="{{ group|length }}">
+
+            {{ forloop.parentloop.counter }}
+
+        </td>
+
+        <td rowspan="{{ group|length }}">
+
+            {{ x.tanggal }}
+
+        </td>
+
+        {% endif %}
+
+        <td>
+
+            {{ x.keterangan }}
+
+        </td>
+
+<td>
+    {{ x.akun.kode }}
+    -
+    {{ x.akun.nama }}
+</td>
+
+<!-- REF -->
+<td>
+    -
+</td>
+
+<!-- DEBIT -->
+<td class="text-right">
+
+    {% if x.debit > 0 %}
+        Rp {{ x.debit }}
+    {% endif %}
+
+</td>
+
+<!-- KREDIT -->
+<td class="text-right">
+
+    {% if x.kredit > 0 %}
+        Rp {{ x.kredit }}
+    {% endif %}
+
+</td>
+
+    </tr>
+
+    {% endfor %}
+
+{% empty %}
+
+<tr>
+
+<td colspan="6">
+
+Belum ada data
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+<tfoot>
+
+<tr>
+
+<th colspan="5">
+
+TOTAL
+
+</th>
+
+<th>
+
+Rp {{ total_debit }}
+
+</th>
+
+<th>
+
+Rp {{ total_kredit }}
+
+</th>
+
+</tr>
+
+</tfoot>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

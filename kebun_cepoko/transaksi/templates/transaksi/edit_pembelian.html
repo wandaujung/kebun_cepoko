@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header bg-warning">
+
+        <h3 class="card-title">
+            Edit Pembelian
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="row">
+
+                <!-- TANGGAL -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Tanggal</label>
+
+                    <input type="date"
+                           name="tanggal"
+                           class="form-control"
+                           value="{{ pembelian.tanggal|date:'Y-m-d' }}"
+                           required>
+
+                </div>
+
+                <!-- NAMA BARANG -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Nama Barang</label>
+
+                    <input type="text"
+                           name="nama_barang"
+                           class="form-control"
+                           value="{{ pembelian.nama_barang }}"
+                           required>
+
+                </div>
+
+                <div class="col-md-2 mb-3">
+
+    <label>Jenis Barang</label>
+
+    <select name="jenis_barang"
+            class="form-control">
+
+        <option value="PERSEDIAAN"
+        {% if pembelian.jenis_barang == 'PERSEDIAAN' %}
+        selected
+        {% endif %}>
+            Persediaan
+        </option>
+
+        <option value="PERLENGKAPAN"
+        {% if pembelian.jenis_barang == 'PERLENGKAPAN' %}
+        selected
+        {% endif %}>
+            Perlengkapan
+        </option>
+
+    </select>
+
+</div>
+
+                <!-- SATUAN -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Satuan</label>
+
+                    <select name="satuan"
+                            class="form-control">
+
+                        <option value="pcs"
+                            {% if pembelian.satuan == 'pcs' %}
+                                selected
+                            {% endif %}>
+
+                            pcs
+
+                        </option>
+
+                        <option value="kg"
+                            {% if pembelian.satuan == 'kg' %}
+                                selected
+                            {% endif %}>
+
+                            kg
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- JUMLAH -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Jumlah</label>
+
+                    <input type="number"
+                           id="jumlah_barang"
+                           name="jumlah_barang"
+                           class="form-control"
+                           value="{{ pembelian.jumlah_barang }}"
+                           required>
+
+                </div>
+
+                <!-- HARGA -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Harga</label>
+
+                    <input type="number"
+                           id="harga"
+                           name="harga"
+                           class="form-control"
+                           value="{{ pembelian.harga }}"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- TOTAL -->
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label>Total Pembelian</label>
+
+                    <input type="number"
+                           id="total"
+                           class="form-control"
+                           value="{{ pembelian.total_pembelian }}"
+                           readonly>
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-warning">
+
+                Update
+
+            </button>
+
+            <a href="/transaksi/pembelian/"
+               class="btn btn-secondary">
+
+                Kembali
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    const jumlahBarang =
+        document.getElementById('jumlah_barang')
+
+    const harga =
+        document.getElementById('harga')
+
+    const total =
+        document.getElementById('total')
+
+    function hitungTotal() {
+
+        const qty =
+            parseInt(jumlahBarang.value) || 0
+
+        const hrg =
+            parseInt(harga.value) || 0
+
+        total.value = qty * hrg
+    }
+
+    jumlahBarang.addEventListener(
+        'input',
+        hitungTotal
+    )
+
+    harga.addEventListener(
+        'input',
+        hitungTotal
+    )
+
+</script>
+
+{% endblock %}

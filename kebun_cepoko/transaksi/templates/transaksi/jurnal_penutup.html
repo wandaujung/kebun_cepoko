@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header">
+        <h3>Jurnal Penutup</h3>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Total Penjualan</th>
+                <td>Rp {{ penjualan }}</td>
+            </tr>
+
+            <tr>
+                <th>Total HPP</th>
+                <td>Rp {{ hpp }}</td>
+            </tr>
+
+            <tr>
+                <th>Beban Petani</th>
+                <td>Rp {{ beban_petani }}</td>
+            </tr>
+
+            <tr>
+                <th>Beban Pemerintah</th>
+                <td>Rp {{ beban_pemerintah }}</td>
+            </tr>
+
+            <tr class="table-success">
+                <th>Laba / Rugi</th>
+                <td>Rp {{ laba }}</td>
+            </tr>
+
+        </table>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>
+                    Tanggal Penutupan
+                </label>
+
+                <input
+                    type="date"
+                    name="tanggal"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Buat Jurnal Penutup
+            </button>
+
+        </form>
+
+        <hr>
+
+<h4>Histori Jurnal Penutup</h4>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Tanggal</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for tgl in tanggal_penutupan %}
+
+        <tr>
+
+            <td>
+                {{ tgl.tanggal }}
+            </td>
+
+            <td>
+
+                <a
+                    href="{% url 'hapus_jurnal_penutup' tgl.tanggal %}"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Hapus jurnal penutup ini?')"
+                >
+                    Hapus
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="2">
+                Belum ada jurnal penutup
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Neraca Lajur</h5>
+            <small>Perkebunan Jambu Kristal UPTD Cepoko</small>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-sm text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th rowspan="2">Nama Akun</th>
+                        <th colspan="2">Neraca Saldo</th>
+                        <th colspan="2">Penyesuaian</th>
+                        <th colspan="2">Setelah Penyesuaian</th>
+                        <th colspan="2">Laba Rugi</th>
+                        <th colspan="2">Neraca</th>
+                    </tr>
+                    <tr>
+                        <th>Debit</th><th>Kredit</th>
+                        <th>Debit</th><th>Kredit</th>
+                        <th>Debit</th><th>Kredit</th>
+                        <th>Debit</th><th>Kredit</th>
+                        <th>Debit</th><th>Kredit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for row in data %}
+                    <tr>
+                        <td class="text-left">{{ row.akun }}</td>
+
+                        <td>{{ row.ns_debit|floatformat:2 }}</td>
+                        <td>{{ row.ns_kredit|floatformat:2 }}</td>
+
+                        <td>{{ row.adj_debit|floatformat:2 }}</td>
+                        <td>{{ row.adj_kredit|floatformat:2 }}</td>
+
+                        <td>{{ row.after_debit|floatformat:2 }}</td>
+                        <td>{{ row.after_kredit|floatformat:2 }}</td>
+
+                        <td>{{ row.lr_debit|floatformat:2 }}</td>
+                        <td>{{ row.lr_kredit|floatformat:2 }}</td>
+
+                        <td>{{ row.neraca_debit|floatformat:2 }}</td>
+                        <td>{{ row.neraca_kredit|floatformat:2 }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

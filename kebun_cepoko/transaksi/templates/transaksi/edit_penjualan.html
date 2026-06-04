@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header bg-warning">
+
+        <h3 class="card-title">
+            Edit Penjualan
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="row">
+
+                <!-- TANGGAL -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Tanggal</label>
+
+                    <input type="date"
+                           name="tanggal"
+                           class="form-control"
+                           value="{{ penjualan.tanggal|date:'Y-m-d' }}"
+                           required>
+
+                </div>
+
+                <!-- PETANI -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Nama Petani</label>
+
+                    <select name="petani"
+                            class="form-control">
+
+                        {% for p in data_petani %}
+
+                        <option value="{{ p.id }}"
+                            {% if p.id == penjualan.petani.id %}
+                                selected
+                            {% endif %}>
+
+                            {{ p.nama_petani }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- JUMLAH -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Jumlah Panen</label>
+
+                    <input type="number"
+                           id="jumlah_panen"
+                           name="jumlah_panen"
+                           class="form-control"
+                           value="{{ penjualan.jumlah_panen }}"
+                           required>
+
+                </div>
+
+                <!-- HARGA -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Harga Jual</label>
+
+                    <input type="number"
+                           id="harga_jual"
+                           name="harga_jual"
+                           class="form-control"
+                           value="{{ penjualan.harga_jual }}"
+                           required>
+
+                </div>
+
+                <!-- TOTAL -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Total</label>
+
+                    <input type="number"
+                           id="total"
+                           class="form-control"
+                           value="{{ penjualan.total_penjualan }}"
+                           readonly>
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-warning">
+
+                Update
+
+            </button>
+
+            <a href="/transaksi/penjualan/"
+               class="btn btn-secondary">
+
+                Kembali
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    const jumlahPanen =
+        document.getElementById('jumlah_panen')
+
+    const hargaJual =
+        document.getElementById('harga_jual')
+
+    const total =
+        document.getElementById('total')
+
+    function hitungTotal() {
+
+        const qty =
+            parseInt(jumlahPanen.value) || 0
+
+        const harga =
+            parseInt(hargaJual.value) || 0
+
+        total.value = qty * harga
+    }
+
+    jumlahPanen.addEventListener(
+        'input',
+        hitungTotal
+    )
+
+    hargaJual.addEventListener(
+        'input',
+        hitungTotal
+    )
+
+</script>
+
+{% endblock %}

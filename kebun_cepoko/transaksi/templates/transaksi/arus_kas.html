@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-3">
+
+<div class="col">
+
+<h1>
+
+<i class="fas fa-money-check-alt"></i>
+
+Laporan Arus Kas
+
+</h1>
+
+</div>
+
+</div>
+
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="small-box bg-success">
+
+<div class="inner">
+
+<h3>
+
+Rp {{ kas_masuk }}
+
+</h3>
+
+<p>
+
+Kas Masuk
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="small-box bg-danger">
+
+<div class="inner">
+
+<h3>
+
+Rp {{ kas_keluar }}
+
+</h3>
+
+<p>
+
+Kas Keluar
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="small-box bg-primary">
+
+<div class="inner">
+
+<h3>
+
+Rp {{ saldo_akhir }}
+
+</h3>
+
+<p>
+
+Saldo Akhir
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card card-outline card-success">
+
+<div class="card-header">
+
+<h3>
+
+Detail Arus Kas
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<thead class="bg-success">
+
+<tr>
+
+<th>No</th>
+
+<th>Tanggal</th>
+
+<th>Keterangan</th>
+
+<th>Kas Masuk</th>
+
+<th>Kas Keluar</th>
+
+<th>Saldo</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for x in detail %}
+
+<tr>
+
+<td>
+
+{{ forloop.counter }}
+
+</td>
+
+<td>
+
+{{ x.tanggal }}
+
+</td>
+
+<td>
+
+{{ x.keterangan }}
+
+</td>
+
+<td>
+
+{% if x.masuk > 0 %}
+
+Rp {{ x.masuk }}
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if x.keluar > 0 %}
+
+Rp {{ x.keluar }}
+
+{% endif %}
+
+</td>
+
+<td>
+
+Rp {{ x.saldo }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

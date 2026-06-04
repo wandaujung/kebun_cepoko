@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header bg-warning">
+
+        <h3 class="card-title">
+            Edit Modal Awal
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- ROW 1 -->
+
+            <div class="row">
+
+                <!-- TANGGAL -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Tanggal</label>
+
+                    <input type="date"
+                           name="tanggal"
+                           class="form-control"
+                           value="{{ modal.tanggal|date:'Y-m-d' }}"
+                           required>
+
+                </div>
+
+                <!-- REF -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Ref</label>
+
+                    <input type="text"
+                           name="ref"
+                           class="form-control"
+                           value="{{ modal.ref }}">
+
+                </div>
+
+                <!-- NAMA PEMILIK -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Nama Pemilik</label>
+
+                    <input type="text"
+                           name="nama_pemilik"
+                           class="form-control"
+                           value="{{ modal.nama_pemilik }}"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- ROW 2 -->
+
+            <div class="row">
+
+                <!-- JUMLAH MODAL -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Jumlah Modal</label>
+
+                    <input type="number"
+                           name="jumlah_modal"
+                           class="form-control"
+                           value="{{ modal.jumlah_modal }}"
+                           required>
+
+                </div>
+
+                <!-- KETERANGAN -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Keterangan</label>
+
+                    <input type="text"
+                           name="keterangan"
+                           class="form-control"
+                           value="{{ modal.keterangan }}">
+
+                </div>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button type="submit"
+                    class="btn btn-warning">
+
+                Update
+
+            </button>
+
+            <a href="/transaksi/modal-awal/"
+               class="btn btn-secondary">
+
+                Kembali
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

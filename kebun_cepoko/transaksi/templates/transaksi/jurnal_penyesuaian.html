@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card card-primary">
+
+            <div class="card-header">
+                <h3 class="card-title">
+                    Jurnal Penyesuaian
+                </h3>
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-info">
+
+                    Total Pembelian Perlengkapan
+
+                    <h4>
+                        Rp {{ total_perlengkapan }}
+                    </h4>
+
+                </div>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+
+                        <label>
+                            Tanggal Penyesuaian
+                        </label>
+
+                        <input
+                            type="date"
+                            name="tanggal"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Perlengkapan Tersisa
+                        </label>
+
+                        <input
+                            type="number"
+                            name="perlengkapan_tersisa"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success btn-block"
+                    >
+                        Simpan Penyesuaian
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h3 class="card-title">
+
+                    Riwayat Penyesuaian
+
+                </h3>
+
+            </div>
+
+            <div class="card-body table-responsive">
+
+                <table class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>No</th>
+
+                            <th>Tanggal</th>
+
+                            <th>Total</th>
+
+                            <th>Tersisa</th>
+
+                            <th>Beban</th>
+
+                            <th>Aksi</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for x in histori %}
+
+                        <tr>
+
+                            <td>
+                                {{ forloop.counter }}
+                            </td>
+
+                            <td>
+                                {{ x.tanggal }}
+                            </td>
+
+                            <td>
+                                Rp {{ x.total_perlengkapan }}
+                            </td>
+
+                            <td>
+                                Rp {{ x.perlengkapan_tersisa }}
+                            </td>
+
+                            <td>
+                                Rp {{ x.beban_perlengkapan }}
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{% url 'hapus_jurnal_penyesuaian' x.id %}"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Hapus jurnal penyesuaian ini ?')"
+                                >
+                                    Hapus
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center">
+
+                                Belum ada data
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card mt-3">
+
+    <div class="card-header bg-warning">
+
+        <h3 class="card-title">
+            Data Jurnal Penyesuaian
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Keterangan</th>
+                    <th>COA</th>
+                    <th>Debit</th>
+                    <th>Kredit</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for x in histori %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ x.tanggal }}</td>
+
+                    <td>Beban Perlengkapan</td>
+
+                    <td>{{ x.akun_debit }}</td>
+
+                    <td>Rp {{ x.beban_perlengkapan }}</td>
+
+                    <td></td>
+
+                </tr>
+
+                <tr>
+
+                    <td></td>
+
+                    <td></td>
+
+                    <td>Perlengkapan</td>
+
+                    <td>{{ x.akun_kredit }}</td>
+
+                    <td></td>
+
+                    <td>Rp {{ x.beban_perlengkapan }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

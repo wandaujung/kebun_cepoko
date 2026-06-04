@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-3">
+
+    <div class="col-sm-6">
+
+        <h1 class="m-0">
+
+            Buku Besar
+
+        </h1>
+
+    </div>
+
+</div>
+
+<!-- LOOP AKUN -->
+
+{% for akun, transaksi in buku_besar_data.items %}
+
+<div class="card card-primary card-outline">
+
+    <!-- HEADER -->
+
+    <div class="card-header bg-primary">
+
+        <h3 class="card-title">
+
+            <i class="fas fa-folder-open mr-2"></i>
+
+            Akun :
+            {{ akun }}
+
+        </h3>
+
+    </div>
+
+    <!-- BODY -->
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-hover table-striped">
+
+            <thead class="bg-light">
+
+                <tr>
+
+                    <th width="5%">
+                        No
+                    </th>
+
+                    <th width="12%">
+                        Tanggal
+                    </th>
+
+                    <th>
+                        Keterangan
+                    </th>
+
+                    <th width="18%"
+                        class="text-right">
+
+                        Debit
+
+                    </th>
+
+                    <th width="18%"
+                        class="text-right">
+
+                        Kredit
+
+                    </th>
+
+                    <th width="18%"
+                        class="text-right">
+
+                        Saldo
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for x in transaksi %}
+
+                <tr>
+
+                    <!-- NO -->
+
+                    <td>
+                        {{ forloop.counter }}
+                    </td>
+
+                    <!-- TANGGAL -->
+
+                    <td>
+                        {{ x.tanggal }}
+                    </td>
+
+                    <!-- KETERANGAN -->
+
+                    <td>
+                        {{ x.keterangan }}
+                    </td>
+
+                    <!-- DEBIT -->
+
+                    <td class="text-right">
+
+                        {% if x.debit > 0 %}
+
+                        <span class="text-success">
+
+                            Rp {{ x.debit }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- KREDIT -->
+
+                    <td class="text-right">
+
+                        {% if x.kredit > 0 %}
+
+                        <span class="text-danger">
+
+                            Rp {{ x.kredit }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- SALDO -->
+
+                    <td class="text-right">
+
+                        <strong>
+
+                            Rp {{ x.saldo }}
+
+                        </strong>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

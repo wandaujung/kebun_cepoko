@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Laporan Perubahan Modal</h5>
+            <small>Periode April 2026</small>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+                <tr>
+                    <th>Keterangan</th>
+                    <th class="text-right">Nilai (Rp)</th>
+                </tr>
+
+                <tr>
+                    <td>Modal Awal</td>
+                    <td class="text-right">Rp {{ modal_awal|floatformat:2 }}</td>
+                </tr>
+
+                <tr>
+                    <td>Rugi Bersih</td>
+                    <td class="text-right text-danger">-Rp {{ rugi_bersih|floatformat:2 }}</td>
+                </tr>
+
+                <tr>
+                    <td>Prive</td>
+                    <td class="text-right">Rp {{ prive|floatformat:2 }}</td>
+                </tr>
+
+                <tr class="table-success">
+                    <th>Modal Akhir</th>
+                    <th class="text-right">Rp {{ modal_akhir|floatformat:2 }}</th>
+                </tr>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

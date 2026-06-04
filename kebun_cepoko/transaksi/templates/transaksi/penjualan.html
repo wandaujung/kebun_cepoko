@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header bg-success">
+
+        <h3 class="card-title">
+            Penjualan Jambu Kristal
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="row">
+
+                <!-- TANGGAL -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Tanggal</label>
+
+                    <input type="date"
+                           name="tanggal"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <!-- PETANI -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Nama Petani</label>
+
+                    <select name="petani"
+                            class="form-control">
+
+                        {% for p in data_petani %}
+
+                        <option value="{{ p.id }}">
+
+                            {{ p.nama }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+                <div class="mb-3">
+
+    <label>Barang</label>
+
+    <select
+        name="barang"
+        class="form-control"
+        required>
+
+        <option value="">
+            Pilih Barang
+        </option>
+
+        {% for b in data_barang %}
+
+        <option value="{{ b.id }}">
+            {{ b.nama_barang }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+</div>
+
+
+                <!-- JUMLAH PANEN -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Jumlah Panen (kg)</label>
+
+                    <input type="number"
+                           id="jumlah_panen"
+                           name="jumlah_panen"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <!-- HARGA -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Harga Jual</label>
+
+                    <input type="number"
+                           id="harga_jual"
+                           name="harga_jual"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <!-- TOTAL -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label>Total</label>
+
+                    <input type="number"
+                           id="total"
+                           class="form-control"
+                           readonly>
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+
+                Simpan
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<br>
+
+<!-- TABEL -->
+
+<div class="card">
+
+    <div class="card-header bg-primary">
+
+        <h3 class="card-title">
+            Data Penjualan
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Petani</th>
+                    <th>Panen</th>
+                    <th>Harga</th>
+                    <th>Total Harga</th>
+                    <th>Petani (70%)</th>
+                    <th>Pemerintah (30%)</th>
+                    <th>Aksi</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for x in data_penjualan %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ x.tanggal }}</td>
+
+                    <td>
+                        {{ x.petani.nama_petani }}
+                    </td>
+
+                    <td>
+                        {{ x.jumlah_panen }} kg
+                    </td>
+
+                    <td>
+                        Rp {{ x.harga_jual }}
+                    </td>
+
+                    <td>
+                        Rp {{ x.total_penjualan }}
+                    </td>
+
+                    <td>
+                        Rp {{ x.bagian_petani }}
+                    </td>
+
+                    <td>
+                        Rp {{ x.bagian_pemerintah }}
+                    </td>
+
+                    <td>
+                    <!-- EDIT -->
+
+                        <a href="{% url 'edit_penjualan' x.id %}" class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+                    
+                    <!-- HAPUS -->
+                    <a href="{% url 'hapus_penjualan' x.id %}"
+class="btn btn-danger">
+                        Hapus
+                    </button>
+
+                    <!-- MODAL HAPUS -->
+
+    <div class="modal fade"
+         id="hapusPenjualan{{ x.id }}"
+         tabindex="-1"
+         role="dialog">
+
+        <div class="modal-dialog"
+             role="document">
+
+            <div class="modal-content">
+
+                <!-- HEADER -->
+
+                <div class="modal-header bg-danger">
+
+                    <h5 class="modal-title">
+                        Konfirmasi Hapus
+                    </h5>
+
+                    <button type="button"
+                            class="close"
+                            data-dismiss="modal">
+
+                        <span>&times;</span>
+
+                    </button>
+
+                </div>
+
+                <!-- BODY -->
+
+                <div class="modal-body">
+
+                    <p>
+                        Yakin ingin menghapus data:
+                    </p>
+
+                    <strong>
+                        {{ x.petani.nama_petani }}
+                    </strong>
+
+                </div>
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer">
+
+                    <a href="/transaksi/penjualan/hapus/{{ x.id }}/"
+                       class="btn btn-danger">
+
+                        Ya Hapus
+
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-dismiss="modal">
+
+                        Batal
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+    const jumlahPanen =
+        document.getElementById('jumlah_panen')
+
+    const hargaJual =
+        document.getElementById('harga_jual')
+
+    const total =
+        document.getElementById('total')
+
+    function hitungTotal() {
+
+        const qty =
+            parseInt(jumlahPanen.value) || 0
+
+        const harga =
+            parseInt(hargaJual.value) || 0
+
+        total.value = qty * harga
+    }
+
+    jumlahPanen.addEventListener(
+        'input',
+        hitungTotal
+    )
+
+    hargaJual.addEventListener(
+        'input',
+        hitungTotal
+    )
+
+</script>
+
+{% endblock %}

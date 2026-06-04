@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row mb-4">
+
+        <div class="col-md-12">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h2>
+                        Dashboard Sistem Informasi Akuntansi
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Perkebunan Jambu Kristal UPTD Cepoko
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card bg-primary text-white shadow">
+
+                <div class="card-body">
+
+                    <h6>Kas Saat Ini</h6>
+
+                    <h3>
+                        Rp {{ kas }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card bg-success text-white shadow">
+
+                <div class="card-body">
+
+                    <h6>Total Pendapatan</h6>
+
+                    <h3>
+                        Rp {{ pendapatan }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card bg-danger text-white shadow">
+
+                <div class="card-body">
+
+                    <h6>Total Beban</h6>
+
+                    <h3>
+                        Rp {{ beban }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card bg-warning shadow">
+
+                <div class="card-body">
+
+                    <h6>Laba / Rugi</h6>
+
+                    <h3>
+                        Rp {{ laba_rugi }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+                    Ringkasan Aset
+                </div>
+
+                <div class="card-body">
+
+                    <h3>
+                        Rp {{ aset }}
+                    </h3>
+
+                    <small class="text-muted">
+                        Total aset perusahaan
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header">
+                    Total Utang
+                </div>
+
+                <div class="card-body">
+
+                    <h3>
+                        Rp {{ utang }}
+                    </h3>
+
+                    <small class="text-muted">
+                        Utang Retribusi Pemerintah
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card mt-4 shadow">
+
+        <div class="card-header">
+
+            <h5 class="mb-0">
+                Transaksi Terbaru
+            </h5>
+
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Tanggal</th>
+
+                        <th>Keterangan</th>
+
+                        <th>COA</th>
+
+                        <th>Debit</th>
+
+                        <th>Kredit</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for t in transaksi %}
+
+                    <tr>
+
+                        <td>{{ t.tanggal }}</td>
+
+                        <td>{{ t.keterangan }}</td>
+
+                        <td>
+                            {{ t.akun.kode }}
+                            -
+                            {{ t.akun.nama }}
+                        </td>
+
+                        <td>
+                            Rp {{ t.debit }}
+                        </td>
+
+                        <td>
+                            Rp {{ t.kredit }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

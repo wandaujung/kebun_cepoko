@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+<div class="card-header bg-success">
+
+<h3>Chart Of Accounts</h3>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Kode</th>
+<th>Nama Akun</th>
+<th>Kategori</th>
+<th>Saldo Normal</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for i in data %}
+
+<tr>
+
+<td>{{ i.kode }}</td>
+
+<td>{{ i.nama }}</td>
+
+<td>{{ i.kategori }}</td>
+
+<td>{{ i.saldo_normal }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}
